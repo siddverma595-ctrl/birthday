@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Happy Birthday Baby Aradhya | A Dreamlike Surprise</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none; /* Keep elegant feel, text remains selectable inside card */
+        }
+
+        body {
+            font-family: 'Playfair Display', 'Georgia', 'Times New Roman', serif;
+            overflow-x: hidden;
+            background: #0c0715;
+            color: #3b2b3d;
+        }
+
+        /* Global animations & scroll */
+        @keyframes floatGlow {
+            0% { transform: translateY(0px) scale(1); opacity: 0.7; }
+            100% { transform: translateY(-20px) scale(1.05); opacity: 1; }
+        }
+
+        @keyframes softPulse {
+            0% { box-shadow: 0 0 0 0 rgba(255, 215, 0, 0.4); }
+            70% { box-shadow: 0 0 0 20px rgba(255, 215, 0, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 215, 0, 0); }
+        }
+
+        /* Main container scenes */
+        .scene {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 1.8s cubic-bezier(0.23, 1, 0.32, 1), visibility 0s linear 2s;
+            opacity: 0;
+            visibility: hidden;
+            z-index: 10;
+            overflow-y: auto;
+            backdrop-filter: blur(0px);
+        }
+
+        .scene.active {
+            opacity: 1;
+            visibility: visible;
+            z-index: 20;
+            transition-delay: 0s;
+            overflow-y: auto;
+        }
+
+        /* Background magic particles */
+        .magic-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, #1e1029 0%, #08030f 100%);
+            z-index: 0;
+        }
+
+        .glow-particle {
+            position: absolute;
+            background: radial-gradient(circle, rgba(255, 200, 230, 0.6), rgba(255, 180, 200, 0));
+            border-radius: 50%;
+            pointer-events: none;
+            animation: floatParticle 12s infinite alternate;
+        }
+
+        @keyframes floatParticle {
+            0% { transform: translate(0, 0) scale(1); opacity: 0.4; }
+            100% { transform: translate(30px, -40px) scale(1.2); opacity: 0.9; }
+        }
+
+        /* Landing container */
+        .landing-content {
+            text-align: center;
+            z-index: 25;
+            position: relative;
+            padding: 20px;
+        }
+
+        .bouquet-3d {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 20px;
+            filter: drop-shadow(0 20px 30px rgba(0,0,0,0.4));
+            animation: gentleSway 4s infinite ease-in-out;
+        }
+
+        @keyframes gentleSway {
+            0%,100%{ transform: rotate(0deg); }
+            50%{ transform: rotate(2deg); }
+        }
+
+        .rose-stem {
+            width: 260px;
+            height: auto;
+        }
+
+        .card-preview {
+            background: rgba(255, 248, 245, 0.95);
+            backdrop-filter: blur(8px);
+            border: 2px solid rgba(218, 165, 32, 0.7);
+            border-radius: 28px;
+            padding: 1.8rem 2rem;
+            margin: 20px auto;
+            width: 80%;
+            max-width: 400px;
+            box-shadow: 0 30px 40px rgba(0,0,0,0.3), 0 0 0 2px rgba(255,215,0,0.3);
+            font-family: 'Playfair Display', serif;
+            transition: transform 0.3s;
+        }
+
+        .card-preview h2 {
+            font-size: 1.8rem;
+            color: #b2607a;
+            letter-spacing: 1px;
+        }
+
+        .glow-btn {
+            background: linear-gradient(135deg, #ffb7c5, #ff9eb0);
+            border: none;
+            padding: 14px 38px;
+            border-radius: 60px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: white;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+            box-shadow: 0 10px 20px rgba(255, 105, 135, 0.4), 0 0 12px rgba(255,215,0,0.6);
+            cursor: pointer;
+            transition: 0.3s;
+            font-family: inherit;
+            backdrop-filter: blur(4px);
+        }
+
+        .glow-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 18px 30px rgba(255, 80, 120, 0.6);
+        }
+
+        /* floating hearts and sparkles */
+        .floating-element {
+            position: absolute;
+            pointer-events: none;
+            z-index: 30;
+        }
+
+        /* Card opening container (3D realistic) */
+        .card-3d-container {
+            perspective: 1200px;
+            width: 90%;
+            max-width: 550px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .greeting-card-3d {
+            width: 100%;
+            height: 380px;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 1.2s cubic-bezier(0.23, 1, 0.32, 1);
+            cursor: pointer;
+        }
+
+        .card-front, .card-inside {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 24px;
+            background: #fffef7;
+            box-shadow: 0 25px 40px rgba(0,0,0,0.3);
+            border: 1px solid rgba(218,165,32,0.8);
+        }
+
+        .card-front {
+            background: linear-gradient(145deg, #fff0e6, #ffe4dc);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transform: rotateY(0deg);
+        }
+
+        .card-inside {
+            background: #fffbf0;
+            transform: rotateY(180deg);
+            padding: 20px;
+            overflow-y: auto;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .greeting-card-3d.opened {
+            transform: rotateY(180deg);
+        }
+
+        /* inside message typewriter */
+        .typewriter-text {
+            font-size: 1rem;
+            line-height: 1.5;
+            color: #2d1f2c;
+        }
+
+        .typewriter-container p {
+            margin-bottom: 12px;
+        }
+
+        /* proposal section */
+        .proposal-section {
+            background: rgba(30, 15, 35, 0.6);
+            backdrop-filter: blur(14px);
+            border-radius: 60px;
+            padding: 2rem;
+            max-width: 650px;
+            margin: 1rem;
+            text-align: center;
+            border: 1px solid rgba(255,192,203,0.6);
+        }
+
+        .yes-buttons {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            margin-top: 35px;
+            flex-wrap: wrap;
+        }
+
+        .romance-btn {
+            background: linear-gradient(45deg, #ff9a9e, #fad0c4);
+            border: none;
+            padding: 12px 35px;
+            border-radius: 50px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #4a2a3a;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .final-message {
+            background: rgba(0,0,0,0.3);
+            backdrop-filter: blur(16px);
+            padding: 2rem;
+            border-radius: 48px;
+            color: #ffefdf;
+            text-align: center;
+        }
+
+        /* music control */
+        .music-toggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(8px);
+            border-radius: 40px;
+            padding: 8px 14px;
+            color: white;
+            font-size: 0.8rem;
+            z-index: 999;
+            cursor: pointer;
+            border: 1px solid gold;
+        }
+
+        @media (max-width: 600px) {
+            .card-preview h2 { font-size: 1.3rem; }
+            .glow-btn { font-size: 1rem; padding: 10px 26px; }
+            .greeting-card-3d { height: 460px; }
+        }
+
+        /* butterflies */
+        .butterfly {
+            position: fixed;
+            pointer-events: none;
+            z-index: 200;
+            width: 40px;
+            height: 40px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path fill="%23FFC0CB" stroke="%23FFB7C5" stroke-width="1.5" d="M50,30 Q30,10 15,25 Q5,35 20,45 Q30,52 45,48 L50,55 L55,48 Q70,52 80,45 Q95,35 85,25 Q70,10 50,30 Z M45,48 L42,75 L50,80 L58,75 L55,48 Z" /><circle cx="50" cy="38" r="3" fill="gold" /></svg>');
+            background-size: contain;
+            filter: drop-shadow(0 2px 3px rgba(0,0,0,0.2));
+            animation: flutter 3s infinite alternate;
+        }
+
+        @keyframes flutter {
+            0% { transform: translate(0,0) rotate(0deg); }
+            100% { transform: translate(20px, -15px) rotate(8deg); }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="magic-bg" id="particleBg"></div>
+<audio id="bgMusic" loop preload="auto">
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3" type="audio/mpeg">
+    Your browser does not support audio.
+</audio>
+<div class="music-toggle" id="musicControl">🎵 Background Music</div>
+
+<!-- Scene 1: Landing -->
+<div id="sceneLanding" class="scene active">
+    <div class="landing-content">
+        <div class="bouquet-3d">
+            <svg width="240" height="280" viewBox="0 0 300 400" style="filter: drop-shadow(0 10px 20px rgba(0,0,0,0.3));">
+                <defs>
+                    <radialGradient id="roseGrad" cx="30%" cy="30%">
+                        <stop offset="0%" stop-color="#ffdfe6"/>
+                        <stop offset="80%" stop-color="#ff7b9c"/>
+                    </radialGradient>
+                </defs>
+                <!-- Stems -->
+                <path d="M140,280 L120,380 M160,280 L180,380 M150,270 L150,390" stroke="#2f6b2f" stroke-width="8" fill="none"/>
+                <!-- roses group -->
+                <circle cx="130" cy="220" r="30" fill="url(#roseGrad)" />
+                <circle cx="170" cy="225" r="32" fill="url(#roseGrad)" />
+                <circle cx="150" cy="200" r="35" fill="url(#roseGrad)" />
+                <circle cx="110" cy="240" r="24" fill="#ffb7c5" />
+                <circle cx="185" cy="245" r="26" fill="#ff9eb0" />
+                <circle cx="150" cy="250" r="28" fill="#ffcfdf" />
+                <!-- leaves -->
+                <path d="M125,280 Q100,260 115,245" fill="#3e8e41" stroke="#2d6a2d"/>
+                <path d="M175,285 Q200,265 185,248" fill="#3e8e41" stroke="#2d6a2d"/>
+            </svg>
+        </div>
+        <div class="card-preview">
+            <h2>For My Baby Aradhya ❤️</h2>
+            <div style="border-top: 1px solid #e6c8a0; margin: 15px 0;"></div>
+            <p style="font-style:italic; color:#a14c69;">A birthday whisper from my soul...</p>
+        </div>
+        <button class="glow-btn" id="openSurpriseBtn">OPEN MY SURPRISE ✨</button>
+        <div id="floatingHeartsLanding"></div>
+    </div>
+</div>
+
+<!-- Scene 2: The Card Animation + Message inside -->
+<div id="sceneCard" class="scene">
+    <div style="width:100%; display:flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px;">
+        <div class="card-3d-container">
+            <div id="realCard3d" class="greeting-card-3d">
+                <div class="card-front">
+                    <h2 style="color:#b85c7e;">A Special Wish</h2>
+                    <p style="font-size:1.2rem;">✨ For You ✨</p>
+                    <svg width="50" height="50" viewBox="0 0 24 24" fill="#ff99bb"><path d="M12,21.35L10.55,20.03C5.4,15.36 2,12.27 2,8.5 2,5.41 4.42,3 7.5,3c1.74,0 3.41.81 4.5,2.08C13.09,3.81 14.76,3 16.5,3 19.58,3 22,5.41 22,8.5c0,3.77-3.4,6.86-8.55,11.54L12,21.35Z"/></svg>
+                </div>
+                <div class="card-inside" id="cardInsideMsg">
+                    <div class="typewriter-container" id="typewriterArea">
+                        <h3 style="color:#b34167;">Happy Birthday My Baby ❤️</h3>
+                        <p>Dear Aradhya,</p>
+                        <p>Today is your special day, and I want you to know how grateful I am that you came into my life.</p>
+                        <p>We have known each other for only a few weeks, yet somehow you have become one of the most special parts of my day.</p>
+                        <p>Your smile makes my heart happy.<br>Your messages brighten my mood.<br>Your presence brings peace to my life.</p>
+                        <p>Every conversation with you feels like a beautiful memory in the making.</p>
+                        <p>On your birthday, I simply want to wish you endless happiness, good health, success, laughter, and all the love that your beautiful heart deserves.</p>
+                        <p>Thank you for being you.</p>
+                        <p>Happy Birthday, Baby. ❤️</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <button id="continueProposalBtn" class="glow-btn" style="margin-top: 40px;">One More Thing... 💫</button>
+    </div>
+</div>
+
+<!-- Scene 3: Proposal + Final -->
+<div id="sceneProposal" class="scene">
+    <div class="proposal-section">
+        <div id="glowingHeart" style="font-size: 90px; animation: softPulse 1.5s infinite;">❤️</div>
+        <h1 style="font-family: 'Playfair Display'; color:#ffdfd3;">A Question From My Heart ❤️</h1>
+        <p style="font-size: 1.1rem; margin: 25px 0;">Aradhya, I know we have known each other for only a short time.<br>
+        But what I feel for you is genuine.<br>You have become incredibly important to me.<br>
+        I respect you. I care about you. And I truly want you in my life.<br>
+        I don't know what the future holds, but I know that I want to continue making memories with you.<br>
+        So on your birthday, I want to ask you something special.<br><br>
+        <strong>Will you stay with me and let us create a beautiful journey together?<br>
+        Will you be my Baby today, tomorrow, and for all the days to come?</strong><br>❤️</p>
+        <div class="yes-buttons">
+            <button class="romance-btn" id="yesBtn">Yes ❤️</button>
+            <button class="romance-btn" id="ofCourseBtn">Of Course ❤️</button>
+        </div>
+        <div id="finalYesResponse" style="margin-top: 30px;"></div>
+    </div>
+</div>
+
+<script>
+    // Global state
+    let musicPlaying = false;
+    const audio = document.getElementById('bgMusic');
+    const musicControl = document.getElementById('musicControl');
+    audio.volume = 0.4;
+    audio.loop = true;
+    
+    musicControl.addEventListener('click', () => {
+        if (musicPlaying) {
+            audio.pause();
+            musicControl.innerHTML = '🔇 Music Off';
+        } else {
+            audio.play().catch(e=>console.log);
+            musicControl.innerHTML = '🎵 Background Music';
+        }
+        musicPlaying = !musicPlaying;
+    });
+    
+    // particles dynamic
+    function createStars() {
+        const container = document.getElementById('particleBg');
+        for(let i=0;i<120;i++) {
+            let star = document.createElement('div');
+            star.classList.add('glow-particle');
+            let size = Math.random() * 6 + 2;
+            star.style.width = size + 'px';
+            star.style.height = size + 'px';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.animationDelay = Math.random() * 8 + 's';
+            star.style.animationDuration = 7 + Math.random() * 10 + 's';
+            star.style.background = `radial-gradient(circle, rgba(255,${180+Math.random()*75},200,0.7), rgba(255,215,0,0.2))`;
+            container.appendChild(star);
+        }
+    }
+    createStars();
+    
+    // Floating hearts function (landing)
+    function createFloatingHeart(targetId) {
+        setInterval(() => {
+            const heartDiv = document.createElement('div');
+            heartDiv.innerHTML = ['❤️','💖','💗','🌸','✨'][Math.floor(Math.random()*5)];
+            heartDiv.style.position = 'fixed';
+            heartDiv.style.left = Math.random() * 100 + '%';
+            heartDiv.style.bottom = '-20px';
+            heartDiv.style.fontSize = 20 + Math.random() * 30 + 'px';
+            heartDiv.style.opacity = 0.7;
+            heartDiv.style.pointerEvents = 'none';
+            heartDiv.style.zIndex = 999;
+            heartDiv.style.transition = 'transform 6s linear, opacity 5s';
+            heartDiv.style.animation = 'floatGlow 5s ease-out forwards';
+            document.body.appendChild(heartDiv);
+            setTimeout(() => { heartDiv.remove(); }, 5000);
+        }, 800);
+    }
+    createFloatingHeart();
+    
+    // butterflies creation utility
+    function spawnButterflies(count) {
+        for(let i=0;i<count;i++) {
+            setTimeout(() => {
+                let butterfly = document.createElement('div');
+                butterfly.classList.add('butterfly');
+                butterfly.style.left = Math.random() * window.innerWidth + 'px';
+                butterfly.style.top = Math.random() * window.innerHeight + 'px';
+                butterfly.style.transform = `scale(${0.6+Math.random()*0.8}) rotate(${Math.random()*30}deg)`;
+                document.body.appendChild(butterfly);
+                let dx = (Math.random() - 0.5) * 300;
+                let dy = (Math.random() - 0.5) * 200;
+                butterfly.style.transition = 'all 8s cubic-bezier(0.2,0.9,0.4,1.1)';
+                setTimeout(() => {
+                    butterfly.style.transform = `translate(${dx}px, ${dy}px) rotate(${Math.random()*360}deg) scale(0.9)`;
+                    butterfly.style.opacity = '0.8';
+                }, 50);
+                setTimeout(() => { if(butterfly) butterfly.remove(); }, 9000);
+            }, i*150);
+        }
+    }
+    
+    function heartExplosion() {
+        for(let i=0;i<80;i++) {
+            let heart = document.createElement('div');
+            heart.innerHTML = '❤️';
+            heart.style.position = 'fixed';
+            heart.style.left = '50%';
+            heart.style.top = '50%';
+            heart.style.fontSize = (Math.random() * 35 + 15)+'px';
+            heart.style.pointerEvents = 'none';
+            heart.style.zIndex = 1000;
+            heart.style.transform = 'translate(-50%,-50%)';
+            heart.style.animation = `explodeHeart 1.5s forwards`;
+            heart.style.color = `hsl(${Math.random() * 20 + 340}, 100%, 65%)`;
+            document.body.appendChild(heart);
+            let angle = Math.random() * Math.PI * 2;
+            let velocity = 80 + Math.random() * 150;
+            let x = Math.cos(angle) * velocity;
+            let y = Math.sin(angle) * velocity;
+            heart.style.setProperty('--dx', x + 'px');
+            heart.style.setProperty('--dy', y + 'px');
+            heart.style.animation = `flyAway 1.2s ease-out forwards`;
+            setTimeout(() => heart.remove(), 1300);
+        }
+    }
+    const styleSheet = document.createElement("style");
+    styleSheet.textContent = `
+        @keyframes flyAway {
+            0% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+            100% { transform: translate(calc(-50% + var(--dx, 100px)), calc(-50% + var(--dy, -100px))) scale(0); opacity: 0; }
+        }
+        @keyframes explodeHeart {
+            0% { transform: scale(0.3); opacity: 1; }
+            100% { transform: scale(1.2); opacity: 0; }
+        }
+        .firework-particle {
+            position: fixed;
+            width: 6px; height: 6px; border-radius: 50%; background: gold;
+            pointer-events: none; z-index: 2000;
+        }
+    `;
+    document.head.appendChild(styleSheet);
+    
+    function fireworksRain() {
+        for(let i=0;i<50;i++) {
+            let particle = document.createElement('div');
+            particle.classList.add('firework-particle');
+            particle.style.left = Math.random() * window.innerWidth + 'px';
+            particle.style.top = Math.random() * window.innerHeight + 'px';
+            particle.style.background = `hsl(${Math.random() * 60 + 20}, 100%, 60%)`;
+            document.body.appendChild(particle);
+            setTimeout(() => particle.remove(), 800);
+        }
+        // rose petals from sky
+        for(let i=0;i<60;i++) {
+            let rosePetal = document.createElement('div');
+            rosePetal.innerHTML = '🌸';
+            rosePetal.style.position = 'fixed';
+            rosePetal.style.left = Math.random() * 100 + '%';
+            rosePetal.style.top = '-20px';
+            rosePetal.style.fontSize = '24px';
+            rosePetal.style.opacity = '0.9';
+            rosePetal.style.pointerEvents = 'none';
+            rosePetal.style.animation = `fallRose 3s linear forwards`;
+            document.body.appendChild(rosePetal);
+            setTimeout(() => rosePetal.remove(), 3000);
+        }
+    }
+    const styleFall = document.createElement('style');
+    styleFall.textContent = `@keyframes fallRose { 0% { transform: translateY(0) rotate(0deg); opacity:1; } 100% { transform: translateY(100vh) rotate(360deg); opacity:0; } }`;
+    document.head.appendChild(styleFall);
+    
+    // Scene Transition Logic
+    const landing = document.getElementById('sceneLanding');
+    const cardScene = document.getElementById('sceneCard');
+    const proposalScene = document.getElementById('sceneProposal');
+    const openBtn = document.getElementById('openSurpriseBtn');
+    const continueBtn = document.getElementById('continueProposalBtn');
+    const realCard = document.getElementById('realCard3d');
+    
+    // Typewriter effect after card opens
+    function applyTypewriter() {
+        const container = document.getElementById('typewriterArea');
+        const textElements = container.innerHTML;
+        const originalHTML = container.innerHTML;
+        container.innerHTML = '';
+        let i = 0;
+        let fullText = originalHTML.replace(/<br>/g, '\n').replace(/<[^>]*>/g, '');
+        let formattedDiv = document.createElement('div');
+        formattedDiv.innerHTML = originalHTML;
+        container.appendChild(formattedDiv);
+        // better: let's reveal gradually with css animation (typewriter)
+        const wrapper = document.createElement('div');
+        wrapper.innerHTML = originalHTML;
+        container.innerHTML = '';
+        container.appendChild(wrapper);
+        let allText = wrapper.innerText;
+        wrapper.style.opacity = '0';
+        let index = 0;
+        function revealChar() {
+            if(index <= allText.length) {
+                let partial = allText.substring(0, index);
+                let newHtml = '';
+                let insideTag = false;
+                // simplistic but retains some structure keep plain incremental
+                wrapper.innerText = partial;
+                index++;
+                setTimeout(revealChar, 45);
+            } else {
+                wrapper.innerHTML = originalHTML; // final formatting
+            }
+        }
+        revealChar();
+    }
+    
+    openBtn.addEventListener('click', () => {
+        // Start music as part of magic
+        if (!musicPlaying) {
+            audio.play().catch(e=>{});
+            musicPlaying = true;
+            musicControl.innerHTML = '🎵 Background Music';
+        }
+        // Camera zoom effect (simulate with scale transition)
+        document.body.style.transition = 'transform 0.9s ease-out';
+        document.body.style.transform = 'scale(1.02)';
+        setTimeout(() => document.body.style.transform = '', 1000);
+        // simulate roses gently separate - visual: add class
+        // Open card 3D
+        realCard.classList.add('opened');
+        // Spawn butterflies from card
+        setTimeout(() => {
+            spawnButterflies(12);
+            heartExplosion(); // mini heart pop when opening
+        }, 400);
+        // Change scenes after card opens with cinematic
+        setTimeout(() => {
+            landing.classList.remove('active');
+            cardScene.classList.add('active');
+            applyTypewriter();
+            // add floating hearts effect on card scene
+            setInterval(() => {
+                if(cardScene.classList.contains('active')) {
+                    let heartFly = document.createElement('div');
+                    heartFly.innerHTML = '💖';
+                    heartFly.style.position = 'fixed';
+                    heartFly.style.left = Math.random() * 100 + '%';
+                    heartFly.style.top = Math.random() * 100 + '%';
+                    heartFly.style.fontSize = '20px';
+                    heartFly.style.animation = 'floatGlow 2s ease-out forwards';
+                    heartFly.style.pointerEvents = 'none';
+                    heartFly.style.zIndex = 1000;
+                    document.body.appendChild(heartFly);
+                    setTimeout(()=>heartFly.remove(),2000);
+                }
+            }, 800);
+        }, 1000);
+    });
+    
+    continueBtn.addEventListener('click', () => {
+        cardScene.classList.remove('active');
+        proposalScene.classList.add('active');
+        // additional butterflies and sparkles
+        spawnButterflies(8);
+        // Light rays floating roses effect: add floating petals
+        setInterval(() => {
+            if(proposalScene.classList.contains('active')) {
+                let roseGlow = document.createElement('div');
+                roseGlow.innerHTML = '🌹';
+                roseGlow.style.position = 'fixed';
+                roseGlow.style.left = Math.random() * 100 + '%';
+                roseGlow.style.bottom = '-20px';
+                roseGlow.style.fontSize = '24px';
+                roseGlow.style.animation = 'fallRose 4s linear';
+                roseGlow.style.pointerEvents = 'none';
+                document.body.appendChild(roseGlow);
+                setTimeout(()=> roseGlow.remove(), 4000);
+            }
+        }, 1800);
+    });
+    
+    function finalYesSequence() {
+        fireworksRain();
+        heartExplosion();
+        spawnButterflies(20);
+        const finalDiv = document.getElementById('finalYesResponse');
+        finalDiv.innerHTML = `<div style="background:rgba(0,0,0,0.5); border-radius:40px; padding:25px; margin-top:20px;"><h1 style="color:#ffdfb3;">She Said YES ❤️</h1><div class="final-message"><h2>Happy Birthday My Baby Aradhya ❤️</h2><p>You are one of the most beautiful things that happened in my life.</p><p style="font-size:1.4rem;">— Siddharth ❤️</p></div></div>`;
+        // climax music volume up
+        audio.volume = 0.7;
+        // extra romantic climax effect
+        for(let i=0;i<30;i++) {
+            setTimeout(()=> {
+                let spark = document.createElement('div');
+                spark.style.position='fixed';
+                spark.style.left=Math.random()*100+'%';
+                spark.style.top=Math.random()*100+'%';
+                spark.style.width='6px'; spark.style.height='6px'; spark.style.background='gold'; spark.style.borderRadius='50%';
+                spark.style.pointerEvents='none';
+                document.body.appendChild(spark);
+                setTimeout(()=>spark.remove(),700);
+            }, i*70);
+        }
+    }
+    
+    const yesBtn = document.getElementById('yesBtn');
+    const ofCourse = document.getElementById('ofCourseBtn');
+    yesBtn.addEventListener('click', finalYesSequence);
+    ofCourse.addEventListener('click', finalYesSequence);
+    
+    // additional butterflies in bg for proposal when active setInterval safe
+    let butterflyInterval;
+    function startButterflyLoop() {
+        if(butterflyInterval) clearInterval(butterflyInterval);
+        butterflyInterval = setInterval(() => {
+            if(proposalScene.classList.contains('active') && !document.getElementById('finalYesResponse').innerHTML.includes('Said YES')) {
+                let b = document.createElement('div');
+                b.classList.add('butterfly');
+                b.style.left = Math.random() * window.innerWidth + 'px';
+                b.style.top = Math.random() * window.innerHeight + 'px';
+                document.body.appendChild(b);
+                setTimeout(()=>b.remove(), 6000);
+            }
+        }, 4000);
+    }
+    startButterflyLoop();
+    
+    // initial floating sparkles landing
+    const sparkleInterval = setInterval(()=>{
+        if(landing.classList.contains('active')){
+            let glitter = document.createElement('div');
+            glitter.innerHTML = '✨';
+            glitter.style.position='fixed';
+            glitter.style.left=Math.random()*100+'%';
+            glitter.style.top=Math.random()*100+'%';
+            glitter.style.fontSize='16px';
+            glitter.style.opacity='0.6';
+            glitter.style.pointerEvents='none';
+            document.body.appendChild(glitter);
+            setTimeout(()=>glitter.remove(),1500);
+        }
+    }, 1200);
+</script>
+</body>
+</html>
